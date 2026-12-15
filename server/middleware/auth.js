@@ -33,5 +33,7 @@ export function adminOnly(req, res, next) {
   next();
 }
 
-// compatibility alias for your home routes
-export const protectAdmin = protect;
+// Authenticate the request, then require the admin role.
+export function protectAdmin(req, res, next) {
+  return protect(req, res, () => adminOnly(req, res, next));
+}
