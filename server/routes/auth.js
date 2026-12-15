@@ -8,7 +8,7 @@ const router = express.Router();
 // REGISTER FIRST ADMIN / MANAGER
 router.post("/register", async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password } = req.body;
 
     const exists = await User.findOne({ email });
 
@@ -24,7 +24,7 @@ router.post("/register", async (req, res) => {
       name,
       email,
       password: hashed,
-      role
+      role: "manager"
     });
 
     res.status(201).json({
