@@ -5,52 +5,20 @@ import User from "../models/user.js";
 
 const router = express.Router();
 
-// PUBLIC REGISTRATION — creates manager accounts only
-router.post("/register", async (req, res) => {
-  try {
-    const { name, email, password } = req.body;
-
-    const exists = await User.findOne({ email });
-
-    if (exists) {
-      return res.status(400).json({
-        message: "User already exists"
-      });
-    }
-
-    const hashed = await bcrypt.hash(password, 10);
-
-    const user = await User.create({
-      name,
-      email,
-      password: hashed,
-      role: "manager"
-    });
-
-    res.status(201).json({
-      message: "User created",
-      user: {
-        id: user._id,
-        email: user.email,
-        role: user.role
-      }
-    });
-
-  } catch (error) {
-    res.status(500).json({
-      message: error.message
-    });
-  }
-});
-
-// LOGIN
+// Only locally provisioned administrators may authenticate.
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    const user = await User.findOne({ email });
+    if (typeof email !== "string" || typeof password !== "string") {
+      return res.status(400).json({
+        message: "Email and password are required"
+      });
+    }
 
-    if (!user) {
+    const user = await User.findOne({ email: email.trim().toLowerCase() });
+
+    if (!user || user.role !== "admin") {
       return res.status(401).json({
         message: "Invalid credentials"
       });
@@ -67,7 +35,7 @@ router.post("/login", async (req, res) => {
     const token = jwt.sign(
       {
         id: user._id,
-        role: user.role
+        role: "admin"
       },
       process.env.JWT_SECRET,
       {
@@ -75,18 +43,18 @@ router.post("/login", async (req, res) => {
       }
     );
 
-    res.json({
+    return res.json({
       token,
       user: {
         id: user._id,
         email: user.email,
-        role: user.role
+        role: "admin"
       }
     });
-
   } catch (error) {
-    res.status(500).json({
-      message: error.message
+    console.error("Admin login failed:", error.message);
+    return res.status(500).json({
+      message: "Unable to log in"
     });
   }
 });
