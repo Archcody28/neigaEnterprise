@@ -50,8 +50,26 @@ app.use(
 );
 
 
+// Allow only explicitly configured frontend origins and local development servers.
+const allowedOrigins = [
+  ...(process.env.CLIENT_ORIGINS || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+  "http://localhost:5500",
+  "http://127.0.0.1:5500"
+];
+
 app.use(cors({
-  origin: true,
+  origin(origin, callback) {
+    // Requests without an Origin header (for example, server-to-server calls)
+    // are not subject to browser CORS restrictions.
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(null, false);
+  },
   credentials: true
 }));
 const limiter = rateLimit({
