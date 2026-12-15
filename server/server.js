@@ -23,6 +23,10 @@ import authRoutes from "./routes/auth.js";
 // Config
 dotenv.config();
 
+if (!process.env.JWT_SECRET?.trim()) {
+  throw new Error("JWT_SECRET environment variable is required");
+}
+
 // Initialize app
 const app = express();
 
