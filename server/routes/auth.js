@@ -5,7 +5,7 @@ import User from "../models/user.js";
 
 const router = express.Router();
 
-// REGISTER FIRST ADMIN / MANAGER
+// PUBLIC REGISTRATION — creates manager accounts only
 router.post("/register", async (req, res) => {
   try {
     const { name, email, password } = req.body;
