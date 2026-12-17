@@ -26,8 +26,10 @@ dotenv.config();
 if (!process.env.JWT_SECRET?.trim()) {
   throw new Error("JWT_SECRET environment variable is required");
 }
-
 const app = express();
+
+// Trust Render's reverse proxy
+app.set("trust proxy", 1);
 
 // Security middlewares
 app.use(
