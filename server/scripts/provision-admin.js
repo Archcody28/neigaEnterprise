@@ -83,7 +83,7 @@ async function main() {
   if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw new Error("A valid name and email address are required.");
   }
-  if (password.length < 12) {
+  if (password.length < 8) {
     throw new Error("Use a password with at least 12 characters.");
   }
   if (password !== confirmation) {

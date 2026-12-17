@@ -1,7 +1,8 @@
-import { createOrder } from "./api.js";
+﻿import { createOrder } from "./api.js";
 import { openWhatsApp } from "./whatsapp.js";
 import { animateAddToCart } from "./ui.js";
 import { showToast } from "./toast.js";
+import { resolveImageUrl } from "./config.js";
 
 // GLOBAL CART
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -58,12 +59,12 @@ export function initCart() {
       div.className = "cart-item";
 
       div.innerHTML = `
-        <img src="${item.image}" alt="${item.name}">
+        <img src="${resolveImageUrl(item.image)}" alt="${item.name}">
         <div class="cart-item-info">
           <h4>${item.name}</h4>
 
           <div class="cart-controls">
-            <button class="minus">−</button>
+            <button class="minus">âˆ’</button>
             <span>${item.qty}</span>
             <button class="plus">+</button>
           </div>
@@ -234,20 +235,20 @@ deliveryFee,
         await createOrder(orderData);
 
       let msg =
-`🛒 NEW ORDER
+`ðŸ›’ NEW ORDER
 
-👤 Customer: ${customer.name}
+ðŸ‘¤ Customer: ${customer.name}
 
-📞 Phone: ${customer.phone}
+ðŸ“ž Phone: ${customer.phone}
 
-📧 Email: ${customer.email}
+ðŸ“§ Email: ${customer.email}
 
-📍 Address:
+ðŸ“ Address:
 ${customer.address}
 
-━━━━━━━━━━
+â”â”â”â”â”â”â”â”â”â”
 ITEMS:
-━━━━━━━━━━
+â”â”â”â”â”â”â”â”â”â”
 
 `;
 
@@ -258,23 +259,23 @@ ITEMS:
 
 Qty: ${item.qty}
 
-Price: ₦${item.price}
+Price: â‚¦${item.price}
 
 \n`;
 
       });
 
       msg +=
-`━━━━━━━━━━
+`â”â”â”â”â”â”â”â”â”â”
 
 Delivery Method:
 ${customer.deliveryMethod}
 
 Delivery Fee:
-₦${deliveryFee}
+â‚¦${deliveryFee}
 
 TOTAL:
-₦${total + deliveryFee}
+â‚¦${total + deliveryFee}
 
 Order ID:
 ${savedOrder._id}
@@ -331,7 +332,7 @@ export function updateMiniCart() {
 
   mini.innerHTML = cart
     .slice(0, 3)
-    .map(item => `<img src="${item.image}" alt="${item.name}">`)
+    .map(item => `<img src="${resolveImageUrl(item.image)}" alt="${item.name}">`)
     .join("");
 
   mini.classList.add("show");

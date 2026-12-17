@@ -1,3 +1,6 @@
+
+import { API_BASE } from "./config.js";
+
 let toastTimeout;
 
 export function showToast({ name, price, image }) {
@@ -5,13 +8,14 @@ export function showToast({ name, price, image }) {
   if (!toast) return;
 
   const finalImage = image
-  ? image.startsWith("http")
-    ? image
-    : `http://localhost:5000${image}`
-  : "assets/images/placeholder.jpg";
+    ? image.startsWith("http")
+      ? image
+      : `${API_BASE}${image.startsWith("/") ? "" : "/"}${image}`
+    : "assets/images/placeholder.jpg";
+
   toast.innerHTML = `
     <div class="toast-inner">
-      <img src="${finalImage}" class="toast-img" />
+      <img src="${finalImage}" class="toast-img" alt="${name}" />
       <div class="toast-info">
         <strong>${name}</strong>
         <span>$${price}</span>
@@ -22,18 +26,18 @@ export function showToast({ name, price, image }) {
 
   toast.classList.add("show");
 
-  // 🔊 subtle sound
   playSound();
 
   clearTimeout(toastTimeout);
+
   toastTimeout = setTimeout(() => {
     toast.classList.remove("show");
   }, 2500);
 }
 
-// 🔊 SOUND (very soft click)
+// Subtle notification sound
 function playSound() {
-  const audio = new Audio("assets/sounds/add.mp3"); // optional file
+  const audio = new Audio("assets/sounds/add.mp3");
   audio.volume = 0.2;
   audio.play().catch(() => {});
 }

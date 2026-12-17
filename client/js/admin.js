@@ -1,4 +1,4 @@
-import { API_BASE } from "./config.js";
+﻿import { API_BASE, resolveImageUrl } from "./config.js";
 let allProducts = [];
 let allOrders = [];
 function authHeaders() {
@@ -43,7 +43,7 @@ async function loadOrders() {
     animateCounter(
   document.getElementById("total-sales"),
   totalSales,
-  "₦"
+  "â‚¦"
 );
 
     renderChart(orders);
@@ -54,13 +54,13 @@ async function loadOrders() {
 
         <p><strong>Customer:</strong> ${order.customerName || "Guest Customer"}</p>
         <p><strong>Phone:</strong> ${order.customerPhone || "-"}</p>
-        <p><strong>Total:</strong> ₦${order.total}</p>
+        <p><strong>Total:</strong> â‚¦${order.total}</p>
 
        <div class="admin-order-items">
   ${order.items.map(item => `
     <div class="admin-order-item">
       <img
-        src="${item.image}"
+        src="${resolveImageUrl(item.image)}"
         alt="${item.name}"
         class="admin-order-image"
       >
@@ -137,8 +137,7 @@ function renderProducts(products, container) {
 
   container.innerHTML = products.map(product => {
 
-    const imageUrl =
-      `${API_BASE}${product.image || ""}`;
+    const imageUrl = resolveImageUrl(product.image);
 
     return `
       <div class="admin-product">
@@ -172,7 +171,7 @@ function renderProducts(products, container) {
             </div>
 
             <strong class="product-price">
-              ₦${product.price}
+              â‚¦${product.price}
             </strong>
 
           </div>
@@ -293,7 +292,7 @@ async function loadProducts() {
         <div class="admin-empty">
 
           <div class="admin-empty-icon">
-            📦
+            ðŸ“¦
           </div>
 
           <h3>No products yet</h3>
@@ -320,7 +319,7 @@ async function loadProducts() {
       <div class="admin-empty error">
 
         <div class="admin-empty-icon">
-          ⚠️
+          âš ï¸
         </div>
 
         <h3>Failed to load products</h3>
@@ -630,9 +629,7 @@ async function loadHomeProducts() {
   const products = await res.json();
 
   container.innerHTML = products.map(product => {
-    const imageUrl = product.image?.startsWith("http")
-      ? product.image
-      : `${API_BASE}${product.image || ""}`;
+    const imageUrl = resolveImageUrl(product.image);
 
     return `
       <div class="admin-product">
@@ -644,7 +641,7 @@ async function loadHomeProducts() {
 
         <div class="admin-product-info">
           <h3>${product.name}</h3>
-          <p>₦${product.price}</p>
+          <p>â‚¦${product.price}</p>
           <p>${product.description}</p>
         </div>
 
@@ -709,13 +706,8 @@ async function loadTestimonials() {
   const items = await res.json();
 
   container.innerHTML = items.map(item => {
-    const frontImage = item.frontImage?.startsWith("http")
-      ? item.frontImage
-      : `${API_BASE}${item.frontImage || ""}`;
-
-    const backImage = item.backImage?.startsWith("http")
-      ? item.backImage
-      : `${API_BASE}${item.backImage || ""}`;
+    const frontImage = resolveImageUrl(item.frontImage);
+    const backImage = resolveImageUrl(item.backImage);
 
     return `
       <div class="admin-product">
