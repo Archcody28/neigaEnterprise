@@ -1,3 +1,4 @@
+﻿import { resolveImageUrl } from "./config.js";
 // ================= INIT UI =================
 export function initUI() {
   initReveal();
@@ -68,9 +69,9 @@ function renderRecent() {
 
   container.innerHTML = viewed.map(item => `
     <div class="recent-item">
-      <img src="${item.image}" />
+      <img src="${resolveImageUrl(item.image)}" />
       <p>${item.name}</p>
-      <span>₦${item.price}</span>
+      <span>â‚¦${item.price}</span>
     </div>
   `).join("");
 }

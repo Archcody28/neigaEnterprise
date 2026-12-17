@@ -1,4 +1,4 @@
-import { API_BASE } from "./config.js";
+import { API_BASE, resolveImageUrl } from "./config.js";
 
 export async function loadHomeProducts() {
   const container = document.getElementById("home-products");
@@ -21,9 +21,7 @@ export async function loadHomeProducts() {
     container.innerHTML = "";
 
     products.forEach(product => {
-      const imageUrl = product.image?.startsWith("http")
-        ? product.image
-        : `${API_BASE}${product.image || ""}`;
+      const imageUrl = resolveImageUrl(product.image);
 
       const card = document.createElement("article");
       card.className = "product-card";
@@ -40,7 +38,7 @@ export async function loadHomeProducts() {
           <p>${product.description || ""}</p>
 
           <div class="product-footer">
-            <span class="price">₦${product.price}</span>
+            <span class="price">â‚¦${product.price}</span>
 
             <button class="button button-ghost" data-action="buy-now">
               Order
@@ -81,13 +79,9 @@ export async function loadTestimonials() {
 
         ${group.map((item, i) => {
 
-          const frontImage = item.frontImage?.startsWith("http")
-            ? item.frontImage
-            : `${API_BASE}${item.frontImage || ""}`;
+          const frontImage = resolveImageUrl(item.frontImage);
 
-          const backImage = item.backImage?.startsWith("http")
-            ? item.backImage
-            : `${API_BASE}${item.backImage || ""}`;
+          const backImage = resolveImageUrl(item.backImage);
 
           return `
             <article class="t-card ${i === 0 ? "active" : ""}">
@@ -111,7 +105,7 @@ export async function loadTestimonials() {
               </div>
 
               <p>${item.quote || ""}</p>
-              <strong>— ${item.author || ""}</strong>
+              <strong>â€” ${item.author || ""}</strong>
 
             </article>
           `;

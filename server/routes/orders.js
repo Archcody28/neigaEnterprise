@@ -10,7 +10,7 @@ router.get("/", (req, res) => {
 });
 
 // get all orders
-router.get("/all", async (req, res) => {
+router.get("/all", protect, adminOnly, async (req, res) => {
   try {
     const orders = await Order.find().sort({ createdAt: -1 });
     res.json(orders);
