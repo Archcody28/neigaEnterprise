@@ -16,11 +16,7 @@
 /* =========================
    CARD BASE
 ========================= */
-.admin-card,
-.admin-chart-wrap,
-.admin-panel,
-.admin-product,
-.admin-order, .product-card, .trust-card,
+.product-card, .trust-card,
 .value-card,
 .about-card,
 .contact-panel,
@@ -2660,7 +2656,7 @@ p {
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(20px);
   border-right: 1px solid rgba(255, 255, 255, 0.4);
-  z-index: 1000;
+  z-index: 1100;
   transition: transform 0.35s ease;
 }
 
@@ -2745,13 +2741,14 @@ p {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  padding-top: 80px;
 }
 
 .admin-header {
   position: fixed;
   top: 0;
-  left: 0;
-  right: inherit;
+  left: 280px;
+  right: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2826,11 +2823,13 @@ p {
 .admin-panel,
 .admin-product,
 .admin-order {
+  overflow: hidden;
   background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 28px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  background-clip: padding-box;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -2915,7 +2914,7 @@ p {
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease;
-  z-index: 900;
+  z-index: 1000;
 }
 
 .admin-overlay.active {
@@ -2944,6 +2943,10 @@ p {
   }
   .admin-content {
     padding: 20px;
+  }
+  .admin-header {
+    left: 0;
+    right: 0;
   }
 }
 @media (max-width: 768px) {
@@ -5596,5 +5599,260 @@ p {
   .product-detail-page .delivery-option input[type="radio"] {
     width: 18px;
     height: 18px;
+  }
+}
+
+/* =========================
+   ADMIN LOGIN — NEIGA ENTERPRISE
+   Scoped: admin.html login screen only
+   ========================= */
+
+.admin-login {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  background: linear-gradient(180deg, #FAF7F2 0%, #F3EFE8 100%);
+  overflow-x: hidden;
+}
+
+.admin-login::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(700px, 80vw);
+  height: min(700px, 80vw);
+  background: radial-gradient(circle at 40% 40%, rgba(200, 169, 106, 0.10) 0%, rgba(200, 169, 106, 0.00) 55%);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.admin-login-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.admin-login-brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.admin-brand-mark {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid #E8DFD5;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #A8894F;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.admin-brand-name {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #2F2B27;
+  letter-spacing: -0.02em;
+}
+
+.admin-portal-label {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #7D7367;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.admin-login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 24px;
+  background: #FFFFFF;
+  border: 1px solid #E8DFD5;
+  border-radius: 36px;
+  box-shadow: 0 28px 80px rgba(17, 15, 13, 0.08);
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.admin-field-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #2F2B27;
+  letter-spacing: 0.01em;
+}
+
+.admin-field input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1px solid #E8DFD5;
+  border-radius: 18px;
+  background: #FAF7F2;
+  color: #2F2B27;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.admin-field input::placeholder {
+  color: #7D7367;
+}
+
+.admin-field input:focus {
+  outline: none;
+  border-color: #C8A96A;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(200, 169, 106, 0.10);
+}
+
+.admin-field input:focus-visible {
+  outline: none;
+}
+
+.admin-field input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.admin-login-button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 18px;
+  background: #C8A96A;
+  color: #FFFFFF;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+  box-shadow: 0 14px 32px rgba(168, 137, 79, 0.20);
+}
+
+.admin-login-button:hover {
+  background: #A8894F;
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px rgba(168, 137, 79, 0.28);
+}
+
+.admin-login-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(200, 169, 106, 0.25), 0 14px 32px rgba(168, 137, 79, 0.20);
+}
+
+.admin-login-button:active {
+  transform: scale(0.98);
+  box-shadow: 0 8px 20px rgba(168, 137, 79, 0.20);
+}
+
+.admin-login-button:disabled,
+.admin-login-button.disabled {
+  background: #D6D3CE;
+  color: #7D7367;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .admin-login {
+    padding: 32px 16px;
+  }
+
+  .admin-login-panel {
+    max-width: 100%;
+  }
+
+  .admin-login-form {
+    padding: 24px 16px;
+    border-radius: 18px;
+  }
+
+  .admin-brand-name {
+    font-size: 1.5rem;
+  }
+
+  .admin-brand-mark {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+  }
+
+  .admin-field input {
+    min-height: 48px;
+  }
+
+  .admin-login-button {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-login {
+    padding: 24px 8px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .admin-login-panel {
+    max-width: 100%;
+    gap: 24px;
+  }
+
+  .admin-login-form {
+    padding: 24px 16px;
+    border-radius: 18px;
+  }
+
+  .admin-brand-name {
+    font-size: 1.25rem;
+  }
+
+  .admin-brand-mark {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+  }
+
+  .admin-portal-label {
+    font-size: 0.75rem;
+  }
+
+  .admin-field input {
+    min-height: 48px;
+    font-size: 1rem;
+  }
+
+  .admin-login-button {
+    min-height: 48px;
+    font-size: 1rem;
   }
 }

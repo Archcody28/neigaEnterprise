@@ -1,4 +1,4 @@
-﻿import { API_BASE, resolveImageUrl } from "./config.js";
+import { API_BASE, resolveImageUrl } from "./config.js";
 let allProducts = [];
 let allOrders = [];
 function authHeaders() {
@@ -43,7 +43,7 @@ async function loadOrders() {
     animateCounter(
   document.getElementById("total-sales"),
   totalSales,
-  "â‚¦"
+  "₦"
 );
 
     renderChart(orders);
@@ -54,7 +54,7 @@ async function loadOrders() {
 
         <p><strong>Customer:</strong> ${order.customerName || "Guest Customer"}</p>
         <p><strong>Phone:</strong> ${order.customerPhone || "-"}</p>
-        <p><strong>Total:</strong> â‚¦${order.total}</p>
+        <p><strong>Total:</strong> ₦${order.total}</p>
 
        <div class="admin-order-items">
   ${order.items.map(item => `
@@ -171,7 +171,7 @@ function renderProducts(products, container) {
             </div>
 
             <strong class="product-price">
-              â‚¦${product.price}
+              ₦${product.price}
             </strong>
 
           </div>
@@ -292,7 +292,7 @@ async function loadProducts() {
         <div class="admin-empty">
 
           <div class="admin-empty-icon">
-            ðŸ“¦
+            📦
           </div>
 
           <h3>No products yet</h3>
@@ -319,7 +319,7 @@ async function loadProducts() {
       <div class="admin-empty error">
 
         <div class="admin-empty-icon">
-          âš ï¸
+          ⚠️
         </div>
 
         <h3>Failed to load products</h3>
@@ -641,7 +641,7 @@ async function loadHomeProducts() {
 
         <div class="admin-product-info">
           <h3>${product.name}</h3>
-          <p>â‚¦${product.price}</p>
+          <p>₦${product.price}</p>
           <p>${product.description}</p>
         </div>
 

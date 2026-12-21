@@ -19,16 +19,29 @@
 <main class="section admin-page">
   <div class="container">
 <section id="admin-login" class="admin-login">
-  <h2>Admin Login</h2>
+  <div class="admin-login-panel">
+    <div class="admin-login-brand">
+      <div class="admin-brand-mark">NEIGA</div>
+      <h1 class="admin-brand-name">Neiga Enterprise</h1>
+      <p class="admin-portal-label">Admin Portal</p>
+    </div>
 
-  <form id="admin-login-form">
-    <input type="email" id="admin-email" placeholder="Email" required>
-    <input type="password" id="admin-password" placeholder="Password" required>
+    <form id="admin-login-form" class="admin-login-form">
+      <div class="admin-field">
+        <label for="admin-email" class="admin-field-label">Email Address</label>
+        <input type="email" id="admin-email" placeholder="you@studio.com" required>
+      </div>
 
-    <button type="submit" class="button button-primary">
-      Login
-    </button>
-  </form>
+      <div class="admin-field">
+        <label for="admin-password" class="admin-field-label">Password</label>
+        <input type="password" id="admin-password" placeholder="••••••••" required>
+      </div>
+
+      <button type="submit" class="admin-login-button">
+        Sign In
+      </button>
+    </form>
+  </div>
 </section>
 <div id="admin-dashboard" class="admin-dashboard">
 
@@ -46,7 +59,7 @@
         id="sidebar-close"
         aria-label="Close Menu"
       >
-        âœ•
+        ✔
       </button>
     </div>
 
@@ -94,13 +107,13 @@
         id="theme-toggle"
         class="admin-sidebar-action"
       >
-        ðŸŒ™ Theme
+        🌍 Theme
       </button>
 
       <button
         class="admin-sidebar-action"
       >
-        ðŸ”” Notifications
+        🔔 Notifications
       </button>
 
       <button
@@ -136,7 +149,7 @@
 
         <button
           class="admin-menu-toggle"
-          id="menu-toggle" aria-label="Open Menu">â˜°</button>
+          id="menu-toggle" aria-label="Open Menu">☰</button>
 
         <h1 class="admin-page-title">Admin</h1>
 
@@ -145,16 +158,16 @@
       <div class="admin-header-right">
 <div class="admin-search">
 
-  <input type="text" id="admin-search"  placeholder="ðŸ”products, ordee..">
+  <input type="text" id="admin-search"  placeholder="🔍products, ordee..">
 
 </div>
         <button class="admin-icon-button">
-          ðŸ””
+          🔔
         </button>
 <div class="admin-profile">
   <button
     class="admin-icon-button"
-    id="profile-toggle" >ðŸ‘¤</button>
+    id="profile-toggle" >👤</button>
 
   <div class="admin-profile-menu" id="profile-menu" >
     <button> Profile</button>
@@ -183,12 +196,12 @@
     </span>
 
     <div class="stat-icon">
-      ðŸ’°
+      💰
     </div>
   </div>
 
   <strong id="total-sales">
-    â‚¦0
+    ₦0
   </strong>
 
   <p class="stat-meta">
@@ -205,7 +218,7 @@
     </span>
 
     <div class="stat-icon">
-      ðŸ“¦
+      📦
     </div>
   </div>
 
