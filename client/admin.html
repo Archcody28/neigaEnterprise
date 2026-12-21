@@ -37,9 +37,11 @@
         <input type="password" id="admin-password" placeholder="••••••••" required>
       </div>
 
-      <button type="submit" class="admin-login-button">
-        Sign In
+      <button type="submit" class="admin-login-button" aria-live="off">
+        <span class="admin-login-button-text">Sign In</span>
+        <span class="admin-login-spinner" aria-hidden="true" hidden></span>
       </button>
+      <p id="admin-login-status" class="admin-login-status" role="status" aria-live="polite" aria-atomic="true"></p>
     </form>
   </div>
 </section>
