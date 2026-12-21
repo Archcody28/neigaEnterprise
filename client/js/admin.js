@@ -579,11 +579,52 @@ function showLogin() {
   showLogin();
 
 
+const loginButton = loginForm?.querySelector(".admin-login-button");
+const loginButtonText = loginButton?.querySelector(".admin-login-button-text");
+const loginSpinner = loginButton?.querySelector(".admin-login-spinner");
+const loginStatus = document.getElementById("admin-login-status");
+const loginInputs = loginForm?.querySelectorAll("input");
+
+function setLoginLoading(isLoading) {
+  if (!loginForm || !loginButton) return;
+
+  loginForm.setAttribute("aria-busy", String(isLoading));
+  loginButton.disabled = isLoading;
+  loginButton.classList.toggle("is-loading", isLoading);
+
+  if (loginButtonText) {
+    loginButtonText.textContent = isLoading ? "Signing in…" : "Sign In";
+  }
+
+  if (loginSpinner) {
+    loginSpinner.hidden = !isLoading;
+  }
+
+  loginInputs?.forEach((input) => {
+    input.disabled = isLoading;
+  });
+
+  if (loginStatus) {
+    if (isLoading) {
+      loginStatus.textContent = "Checking your credentials…";
+      loginStatus.dataset.state = "loading";
+      loginStatus.classList.remove("is-error");
+    } else if (loginStatus.dataset.state === "loading") {
+      loginStatus.textContent = "";
+      loginStatus.dataset.state = "";
+    }
+  }
+}
+
 loginForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
 
+  if (loginButton?.disabled) return;
+
   const email = document.getElementById("admin-email").value;
   const password = document.getElementById("admin-password").value;
+
+  setLoginLoading(true);
 
   try {
     const res = await fetch(`${API_BASE}/api/auth/login`, {
@@ -597,7 +638,15 @@ loginForm?.addEventListener("submit", async (e) => {
     const data = await res.json();
 
     if (!res.ok) {
-      alert(data.message || "Login failed");
+      const message = data.message || "Login failed";
+
+      if (loginStatus) {
+        loginStatus.textContent = message;
+        loginStatus.dataset.state = "error";
+        loginStatus.classList.add("is-error");
+      }
+
+      alert(message);
       return;
     }
 
@@ -606,7 +655,15 @@ loginForm?.addEventListener("submit", async (e) => {
     loadSubscribers();
 
   } catch (error) {
+    if (loginStatus) {
+      loginStatus.textContent = "Unable to connect. Please check your connection and try again.";
+      loginStatus.dataset.state = "error";
+      loginStatus.classList.add("is-error");
+    }
+
     alert("Login failed");
+  } finally {
+    setLoginLoading(false);
   }
 });
 
