@@ -57,6 +57,7 @@ container.innerHTML = `
     initProducts();
     trackViewedProducts();
     initProductFilters();
+    initProductSort();
 
     if (typeof window.initReveal === "function") {
       window.initReveal(container);
@@ -79,47 +80,7 @@ export function initProducts() {
   document.querySelectorAll(".product-card").forEach(card => {
     const buyBtn = card.querySelector(".buy-now");
     const cartBtn = card.querySelector(".add-to-cart");
-
-    // ADD TO CART
-    if (cartBtn) {
-      cartBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-
-        const product = {
-          name: card.dataset.name,
-          price: Number(card.dataset.price),
-          image: card.dataset.image,
-          qty: 1
-        };
-
-        let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-        const existing = cart.find(item => item.name === product.name);
-
-        if (existing) {
-          existing.qty += 1;
-        } else {
-          cart.push(product);
-        }
-
-        localStorage.setItem("cart", JSON.stringify(cart));
-
-        updateMiniCart();
-
-        if (typeof window.updateCart === "function") {
-          window.updateCart();
-        }
-
-        showToast({
-          name: product.name,
-          price: product.price,
-          image: product.image
-        }); 
-    if (typeof window.animateAddToCart === "function") {
-  window.animateAddToCart(cartBtn);
-}    
-      });
-    }
+    // ADD TO CART � handled centrally by cart.js (initCart).
 
 
     // BUY NOW
@@ -189,13 +150,13 @@ export function trackViewedProducts() {
 
 // ================= FILTERS + SEARCH =================
 function initProductFilters() {
-  const filterButtons = document.querySelectorAll(".filters button");
+  const filterButtons = document.querySelectorAll(".products-pills button");
   const searchInput = document.getElementById("search");
 
   const applyFilters = () => {
     const activeBtn =
-      document.querySelector(".filters button.active") ||
-      document.querySelector('.filters button[data-filter="all"]');
+      document.querySelector(".products-pills button.active") ||
+      document.querySelector('.products-pills button[data-filter="all"]');
 
     const activeFilter = activeBtn?.dataset.filter || "all";
     const searchValue = (searchInput?.value || "").toLowerCase().trim();
@@ -288,3 +249,46 @@ await fetch(
     popup.classList.remove("active");
 
   });
+
+// ================= SORTING =================
+// Reorders the products already loaded from the API. No extra request is made.
+export function initProductSort() {
+  const select = document.getElementById("sort");
+  const container = document.getElementById("products-container");
+
+  if (!select || !container) return;
+
+  const compareCards = (cardA, cardB, mode) => {
+    const priceA = Number(cardA.dataset.price) || 0;
+    const priceB = Number(cardB.dataset.price) || 0;
+    const nameA = (cardA.dataset.name || "").toLowerCase();
+    const nameB = (cardB.dataset.name || "").toLowerCase();
+
+    switch (mode) {
+      case "price-asc":
+        return priceA - priceB;
+      case "price-desc":
+        return priceB - priceA;
+      case "name-asc":
+        return nameA.localeCompare(nameB);
+      default:
+        return 0; // "featured": keep the order products were rendered in
+    }
+  };
+
+  const applySort = () => {
+    const mode = select.value;
+    const cards = Array.from(container.querySelectorAll(".product-card"));
+
+    const visible = cards.filter(card => card.style.display !== "none");
+    const hidden = cards.filter(card => card.style.display === "none");
+
+    visible.sort((a, b) => compareCards(a, b, mode));
+
+    // Move cards into the new order so the gallery reflects the sort.
+    visible.forEach(card => container.appendChild(card));
+    hidden.forEach(card => container.appendChild(card));
+  };
+
+  select.addEventListener("change", applySort);
+}

@@ -18,7 +18,7 @@ export function showToast({ name, price, image }) {
       <img src="${finalImage}" class="toast-img" alt="${name}" />
       <div class="toast-info">
         <strong>${name}</strong>
-        <span>$${price}</span>
+        <span>₦${price}</span>
       </div>
       <div class="toast-check">✓</div>
     </div>

@@ -1,4 +1,4 @@
-﻿import { createOrder } from "./api.js";
+import { createOrder } from "./api.js";
 import { openWhatsApp } from "./whatsapp.js";
 import { animateAddToCart } from "./ui.js";
 import { showToast } from "./toast.js";
@@ -64,7 +64,7 @@ export function initCart() {
           <h4>${item.name}</h4>
 
           <div class="cart-controls">
-            <button class="minus">âˆ’</button>
+            <button class="minus">−</button>
             <span>${item.qty}</span>
             <button class="plus">+</button>
           </div>
@@ -102,36 +102,39 @@ export function initCart() {
   }
 
   // ADD TO CART (PRODUCT PAGE)
-  document.querySelectorAll(".product-card").forEach(card => {
-    const btn = card.querySelector(".add-to-cart");
+  // Event delegation: product cards are rendered asynchronously by products.js
+  // after initCart() runs, and can be re-rendered by filtering or sorting.
+  // A single delegated listener covers every .add-to-cart button exactly once,
+  // on initial load and after any re-render, without competing handlers.
+  document.body.addEventListener("click", (e) => {
+    const btn = e.target.closest(".add-to-cart");
     if (!btn) return;
+    e.stopPropagation();
 
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
+    const card = btn.closest(".product-card");
+    if (!card) return;
 
-      animateAddToCart(btn);
+    animateAddToCart(btn);
 
-      const item = {
-        name: card.dataset.name,
-        price: Number(card.dataset.price),
-        image: card.dataset.image,
-        qty: 1
-      };
+    const item = {
+      name: card.dataset.name,
+      price: Number(card.dataset.price),
+      image: card.dataset.image,
+      qty: 1
+    };
 
-      const existing = cart.find(p => p.name === item.name);
+    const existing = cart.find(p => p.name === item.name);
 
-      if (existing) {
-        existing.qty++;
-      } else {
-        cart.push(item);
-      }
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push(item);
+    }
 
-      saveCart();
-      updateCart();
+    saveCart();
+    updateCart();
 
-      showToast(item);
-      
-    });
+    showToast(item);
   });
 
   // GLOBAL UPDATE LISTENER
@@ -143,6 +146,12 @@ export function initCart() {
 checkoutBtn?.addEventListener("click", () => {
 
   if (cart.length === 0) return;
+
+  const checkoutTotalEl = document.getElementById("checkout-total");
+  if (checkoutTotalEl) {
+    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    checkoutTotalEl.textContent = "\u20A6" + total;
+  }
 
   document
     .getElementById("checkout-modal")
@@ -235,20 +244,20 @@ deliveryFee,
         await createOrder(orderData);
 
       let msg =
-`ðŸ›’ NEW ORDER
+`🛒 NEW ORDER
 
-ðŸ‘¤ Customer: ${customer.name}
+👤 Customer: ${customer.name}
 
-ðŸ“ž Phone: ${customer.phone}
+📞 Phone: ${customer.phone}
 
-ðŸ“§ Email: ${customer.email}
+📧 Email: ${customer.email}
 
-ðŸ“ Address:
+📍 Address:
 ${customer.address}
 
-â”â”â”â”â”â”â”â”â”â”
+━━━━━━━━━━
 ITEMS:
-â”â”â”â”â”â”â”â”â”â”
+━━━━━━━━━━
 
 `;
 
@@ -259,23 +268,23 @@ ITEMS:
 
 Qty: ${item.qty}
 
-Price: â‚¦${item.price}
+Price: ₦${item.price}
 
 \n`;
 
       });
 
       msg +=
-`â”â”â”â”â”â”â”â”â”â”
+`━━━━━━━━━━
 
 Delivery Method:
 ${customer.deliveryMethod}
 
 Delivery Fee:
-â‚¦${deliveryFee}
+₦${deliveryFee}
 
 TOTAL:
-â‚¦${total + deliveryFee}
+₦${total + deliveryFee}
 
 Order ID:
 ${savedOrder._id}

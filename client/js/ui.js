@@ -62,18 +62,67 @@ export function initRecentAndLive() {
 
 // ================= RECENT PRODUCTS =================
 function renderRecent() {
+  const section = document.querySelector(".recent");
   const container = document.getElementById("recent-container");
   if (!container) return;
 
   const viewed = JSON.parse(localStorage.getItem("viewed")) || [];
 
-  container.innerHTML = viewed.map(item => `
-    <div class="recent-item">
-      <img src="${resolveImageUrl(item.image)}" />
-      <p>${item.name}</p>
-      <span>â‚¦${item.price}</span>
-    </div>
+  // Empty state: hide the entire section. No fake or placeholder cards.
+  if (!viewed.length) {
+    if (section) section.classList.add("recent--empty");
+    container.innerHTML = "";
+    return;
+  }
+
+  if (section) section.classList.remove("recent--empty");
+
+  container.innerHTML = viewed.map((item) => `
+    <article
+      class="recent-card reveal"
+      tabindex="0"
+      role="link"
+      aria-label="${item.name}, ₦${item.price}"
+      data-name="${item.name}"
+      data-image="${item.image}"
+      data-price="${item.price}">
+      <img src="${resolveImageUrl(item.image)}" alt="${item.name}" loading="lazy">
+      <div class="recent-content">
+        <h3>${item.name}</h3>
+        <span class="price">₦${item.price}</span>
+      </div>
+    </article>
   `).join("");
+
+  initRecentCardNavigation();
+
+  if (typeof initReveal === "function") {
+    initReveal(container);
+  }
+}
+
+function initRecentCardNavigation() {
+  document.querySelectorAll(".recent-card").forEach((card) => {
+    const openProductDetail = () => {
+      const product = {
+        name: card.dataset.name,
+        price: card.dataset.price,
+        image: card.dataset.image
+      };
+
+      localStorage.setItem("selectedProduct", JSON.stringify(product));
+      window.location.href = "product-detail.html";
+    };
+
+    card.addEventListener("click", openProductDetail);
+
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openProductDetail();
+      }
+    });
+  });
 }
 
 // ================= LIVE PURCHASE =================

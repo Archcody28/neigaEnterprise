@@ -1,5 +1,6 @@
 ﻿import { showToast } from "./toast.js";
 import { resolveImageUrl } from "./config.js";
+import { updateMiniCart } from "./cart.js";
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -18,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <div class="detail-info">
       <h1>${product.name}</h1>
-      <p class="price">â‚¦${product.price}</p>
+      <p class="price">₦${product.price}</p>
       <p>${product.description || "Premium quality product."}</p>
 
       <div class="detail-actions">
@@ -54,6 +55,7 @@ document.getElementById("add-cart").addEventListener("click", () => {
 
   // ðŸ”¥ THIS IS THE MAGIC
   window.dispatchEvent(new Event("cartUpdated"));
+  updateMiniCart();
 
   showToast({
     name: product.name, 
@@ -62,7 +64,7 @@ document.getElementById("add-cart").addEventListener("click", () => {
 });
 
   document.getElementById("buy").addEventListener("click", () => {
-    const msg = `Hello, I want to order: ${product.name} - â‚¦${product.price}`;
+    const msg = `Hello, I want to order: ${product.name} - ₦${product.price}`;
     const url = `https://wa.me/23480511019?text=${encodeURIComponent(msg)}`;
     window.open(url, "_blank");
   });

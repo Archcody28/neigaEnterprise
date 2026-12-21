@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Browse Neiga Enterprise product collections including duvets, curtains, blankets and décor with WhatsApp ordering links.">
+  <meta name="description" content="Browse Neiga Enterprise product collections including duvets, curtains, blankets and dÃ©cor with WhatsApp ordering links.">
   <title>Products-detail</title>
   <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 </head>
-<body>
+<body class="product-detail-page">
 
 <!-- CART MODAL -->
 <div id="cart-modal">
@@ -15,7 +18,7 @@
 
     <div class="cart-header">
       <h3>Your Cart</h3>
-      <button id="close-cart">✕</button>
+      <button id="close-cart">âœ•</button>
     </div>
 
     <div id="cart-items"></div>
@@ -23,7 +26,7 @@
     <div class="cart-footer">
       <div class="cart-total">
         <span>Total</span>
-        <strong>₦<span id="cart-total">0</span></strong>
+        <strong><span id="cart-total">0</span></strong>
       </div>
       <button id="checkout" class="button button-primary">
         Checkout on WhatsApp
@@ -42,10 +45,10 @@
     <div class="container header-inner">
       <a href="index.html" class="brand">Neiga <span class="eyebrow">Enterprise</span></a>
       <div class="cart-icon" id="cart-icon">
-  🛒 <span id="cart-count">0</span>
+  ðŸ›’ <span id="cart-count">0</span>
 </div>
 <button class="back-button" onclick="history.back()">
-  ← Back
+  â† Back
 </button>
       <div class="nav-toggle" aria-label="Open menu" role="button" tabindex="0" aria-expanded="false">
         <span></span>
@@ -68,5 +71,123 @@
    <script type="module" src="js/main.js"></script>
    <script type="module" src="js/product-detail.js"></script>
    <div id="mini-cart" class="mini-cart"></div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkout-modal" class="checkout-modal">
+
+  <div class="checkout-card">
+
+    <button
+      id="close-checkout"
+      class="close-checkout"
+      aria-label="Close checkout"
+    >
+      ❌
+    </button>
+
+    <h3>Delivery Details</h3>
+    <p class="checkout-subtitle">Enter your delivery information below to complete your order.</p>
+
+    <form id="checkout-form">
+
+      <input
+        type="text"
+        id="customer-name"
+        placeholder="Full Name"
+        required
+      >
+
+      <input
+        type="tel"
+        id="customer-phone"
+        placeholder="Phone Number"
+        required
+      >
+
+      <input
+        type="email"
+        id="customer-email"
+        placeholder="Email Address"
+        required
+      >
+
+<div class="delivery-options">
+
+  <label class="delivery-option">
+
+    <input
+      type="radio"
+      name="delivery-method"
+      value="pickup"
+      checked
+    >
+
+    <span>
+      Pickup
+      <small>
+        You will receive a message from us shortly.
+      </small>
+    </span>
+
+  </label>
+
+  <label class="delivery-option">
+
+    <input
+      type="radio"
+      name="delivery-method"
+      value="doorstep"
+    >
+
+    <span>
+      Door Step Delivery
+      <small>
+        Within Lagos State additional ₦3000.
+      </small>
+    </span>
+
+  </label>
+
+  <label class="delivery-option">
+
+    <input
+      type="radio"
+      name="delivery-method"
+      value="waybill"
+    >
+
+    <span>
+      Waybill Delivery
+      <small>
+        Input nearest Lagos motor park.
+      </small>
+    </span>
+
+  </label>
+
+</div>
+
+<textarea
+  id="customer-address"
+  placeholder="Pickup point or nearest motor park"
+></textarea>
+
+    <div class="order-total">
+      <span>Order Total</span>
+      <strong id="checkout-total">₦0</strong>
+    </div>
+
+      <button
+        type="submit"
+        class="button button-primary"
+      >
+        Continue to WhatsApp
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
 </body>
 </html>

@@ -1,149 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3ed">
 
-  <meta name="description" content="Neiga Enterprise delivers premium interior decoration, duvets, curtains, and blankets with luxury comfort and WhatsApp ordering." />
+  <meta name="description" content="Discover refined home comfort with Neiga Enterprise. Explore premium bedding, curtains, blankets and elegant interior essentials.">
 
-  <title>Neiga Enterprise | Luxury Home Comfort</title>
+  <title>Neiga Enterprise | The Art of Living Beautifully</title>
 
-  <link rel="stylesheet" href="css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 </head>
 
-<body>
+<body class="home-page">
 
-  <!-- ================= WHATSAPP FLOAT ================= -->
-  <a
-    class="whatsapp-float"
-    href="#"
-    aria-label="Chat on WhatsApp"
-  >
-    WhatsApp 💬
+  <a class="whatsapp-float"
+     href="https://wa.me/2348063511019"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Chat with Neiga Enterprise on WhatsApp">
+    <span aria-hidden="true">↗</span>
+    <span>Let's talk</span>
   </a>
 
-  <!-- ================= HEADER ================= -->
   <header class="site-header">
     <div class="container header-inner">
 
-      <a href="index.html" class="brand">Neiga Enterprise</a>
+      <a href="index.html" class="brand" aria-label="Neiga Enterprise home">
+        <span class="brand-mark">N</span>
+        <span class="brand-name">NEIGA <small>ENTERPRISE</small></span>
+      </a>
 
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
+      <button class="nav-toggle"
+              type="button"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
 
-      <nav class="main-nav">
-        <a href="index.html" class="active">Home</a>
-        <a href="products.html">Products</a>
-        <a href="about.html">About</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="products.html">Collections</a>
+        <a href="about.html">Our Story</a>
         <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="products.html">Explore collection <span aria-hidden="true">↗</span></a>
       </nav>
 
       <div class="nav-overlay"></div>
-
     </div>
   </header>
 
-  <!-- ================= MAIN ================= -->
   <main>
 
-    <!-- ================= HERO ================= -->
-    <section class="hero split reveal">
+    <section class="home-hero reveal">
+      <div class="container home-hero-inner">
 
-      <div class="hero-copy">
-        <span class="eyebrow">Luxury Interiors & Comfort</span>
+        <div class="home-hero-copy">
+          <span class="home-eyebrow">
+            <span></span>
+            THE NEIGA EXPERIENCE
+          </span>
 
-        <h1>Design your sanctuary with premium home essentials.</h1>
+          <h1>
+            A softer kind of
+            <em>luxury.</em>
+          </h1>
+
+          <p class="home-hero-description">
+            Thoughtfully chosen home essentials that bring warmth,
+            quiet elegance and everyday comfort into your space.
+          </p>
+
+          <div class="home-hero-actions">
+            <a class="home-button home-button-primary" href="products.html">
+              Discover our collection
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a class="home-text-link" href="about.html">
+              Get to know us
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="home-hero-note">
+            <span class="home-note-line"></span>
+            <span>MADE FOR THE WAY YOU LIVE</span>
+          </div>
+        </div>
+
+        <div class="home-hero-visual">
+          <div class="home-hero-image-wrap">
+            <img
+              src="assets/images/homepage-hero.png"
+              alt="Elegant warm-toned bedroom with luxurious layered bedding and refined interior details"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </div>
+
+          <div class="home-image-caption">
+            <span>01 / THE ART OF COMFORT</span>
+            <span>Spaces that feel like home.</span>
+          </div>
+
+          <span class="home-hero-index" aria-hidden="true">N° 01</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="home-intro reveal">
+      <div class="container home-intro-inner">
+        <span class="home-section-index">A MORE BEAUTIFUL EVERYDAY</span>
 
         <p>
-          Curated duvets, curtains, blankets, and décor designed for comfort, elegance, and modern living.
+          Your home is more than a place.
+          It is a feeling. We help you make it
+          <em>extraordinary.</em>
         </p>
 
-        <div class="hero-actions">
-          <button class="button button-primary" data-action="whatsapp" data-message="I want to explore your premium collection">
-            Order on WhatsApp
-          </button>
+        <span class="home-intro-decoration" aria-hidden="true"></span>
+      </div>
+    </section>
 
-          <a class="button button-secondary" href="products.html">
-            View Products
+    <section class="section home-featured reveal">
+      <div class="container">
+
+        <div class="home-section-heading">
+          <div>
+            <span class="home-eyebrow">
+              <span></span>
+              SELECTED FOR YOU
+            </span>
+            <h2>Considered comfort.<br><em>Beautifully lived.</em></h2>
+          </div>
+
+          <a class="home-text-link" href="products.html">
+            View all collections
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
-      </div>
 
-      <div class="hero-image">
-        <img src="assets/images/hero.png" alt="Luxury bedroom interior by Neiga Enterprise" />
-        <div class="image-panel"></div>
-      </div>
-
-    </section>
-
-    <!-- ================= FEATURED ================= -->
-    <section class="section featured-products reveal">
-
-  <div class="container section-head">
-    <span class="eyebrow">Featured Collections</span>
-    <h2>Signature pieces that elevate every space</h2>
-  </div>
-
-  <div class="container">
-    <div id="home-products" class="product-grid"></div>
-  </div>
-
-</section>
-
-    <!-- ================= TRUST ================= -->
-    <section class="section trust-grid reveal">
-      <div class="container trust-cards">
-
-        <article class="trust-card">
-          <h3>Design-led interiors</h3>
-          <p>Every product is curated for elegance, comfort, and lifestyle impact.</p>
-        </article>
-
-        <article class="trust-card">
-          <h3>Fast WhatsApp ordering</h3>
-          <p>Instant support, quick replies, and seamless ordering experience.</p>
-        </article>
-
-        <article class="trust-card">
-          <h3>Premium quality only</h3>
-          <p>We focus on durable fabrics, refined textures, and long-lasting comfort.</p>
-        </article>
+        <div id="home-products" class="product-grid home-product-grid">
+          <p class="loading-state">Discovering our collection...</p>
+        </div>
 
       </div>
     </section>
 
-<section class="section testimonial-section reveal">
+    <section class="home-values reveal">
+      <div class="container">
 
-  <div class="container section-head">
-    <span class="eyebrow">Real transformations</span>
-    <h2>Homes, hotels & offices — elevated beautifully.</h2>
-    <p>
-      From private spaces to commercial environments, our products bring comfort,
-      elegance and a refined finish to every setting.
-    </p>
-  </div>
+        <div class="home-values-heading">
+          <span class="home-eyebrow">
+            <span></span>
+            THE NEIGA STANDARD
+          </span>
+          <h2>Little details.<br><em>A lasting difference.</em></h2>
+        </div>
 
-  <div id="home-testimonials" class="testimonial-grid"></div>
-  </div>
+        <div class="home-values-grid">
 
-</section>
+          <article class="home-value">
+            <span class="home-value-number">01</span>
+            <div>
+              <h3>Thoughtful selection</h3>
+              <p>
+                Home essentials chosen with attention to comfort,
+                texture and timeless appeal.
+              </p>
+            </div>
+          </article>
+
+          <article class="home-value">
+            <span class="home-value-number">02</span>
+            <div>
+              <h3>Personal assistance</h3>
+              <p>
+                A direct, friendly way to discover products
+                and get help with your order.
+              </p>
+            </div>
+          </article>
+
+          <article class="home-value">
+            <span class="home-value-number">03</span>
+            <div>
+              <h3>Comfort in every detail</h3>
+              <p>
+                Pieces that bring a more inviting feeling
+                to the spaces you call yours.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonial-section reveal">
+      <div class="container">
+
+        <div class="home-section-heading home-testimonial-heading">
+          <div>
+            <span class="home-eyebrow">
+              <span></span>
+              EXPERIENCES & IMPRESSIONS
+            </span>
+            <h2>Spaces tell stories.<br><em>So do the people in them.</em></h2>
+          </div>
+        </div>
+
+        <div id="home-testimonials" class="testimonial-grid"></div>
+
+      </div>
+    </section>
+
+    <section class="home-contact reveal">
+      <div class="container home-contact-inner">
+        <span class="home-eyebrow">
+          <span></span>
+          YOUR SPACE, REIMAGINED
+        </span>
+
+        <h2>Let's make room for<br><em>beautiful living.</em></h2>
+
+        <p>
+          Have something special in mind? We'd love to help
+          you find the right pieces for your space.
+        </p>
+
+        <a class="home-button home-button-light"
+           href="https://wa.me/2348063511019?text=Hello%20Neiga%20Enterprise%2C%20I%27d%20love%20to%20explore%20your%20collection."
+           target="_blank"
+           rel="noopener noreferrer">
+          Start a conversation
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
 
   </main>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="site-footer">
+  <footer class="site-footer home-footer">
     <div class="container footer-inner">
-      <p>© 2026 Neiga Enterprise — Luxury interiors for modern homes.</p>
 
-      <a class="button button-secondary" href="products.html">
-        Start Order
+      <a href="index.html" class="brand" aria-label="Neiga Enterprise home">
+        <span class="brand-mark">N</span>
+        <span class="brand-name">NEIGA <small>ENTERPRISE</small></span>
       </a>
+
+      <p>&copy; 2026 Neiga Enterprise. The art of living beautifully.</p>
+
+      <a class="home-footer-link" href="products.html">
+        Explore collection <span aria-hidden="true">↗</span>
+      </a>
+
     </div>
   </footer>
+
   <div id="mini-cart" class="mini-cart"></div>
 
-  <!-- ================= JS ================= -->
   <script type="module" src="js/main.js"></script>
 
 </body>

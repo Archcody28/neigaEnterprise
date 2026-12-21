@@ -3,12 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Browse Neiga Enterprise product collections including duvets, curtains, blankets and décor with WhatsApp ordering links.">
+  <meta name="description" content="Browse Neiga Enterprise product collections including duvets, curtains, blankets and dÃ©cor with WhatsApp ordering links.">
   <meta name="author" content="UDEHlabs">
   <title>Products | Neiga Enterprise</title>
   <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="products-page">
 
 <!-- CART MODAL -->
 <div id="cart-modal">
@@ -16,13 +22,13 @@
 
     <div class="cart-header">
 
-  <button id="cart-back" class="cart-back-btn">
-    ←
+  <button id="cart-back" class="cart-back-btn" aria-label="Back">
+    â†
   </button>
 
-  <h3>🛒 Your Cart</h3>
+  <h3>ðŸ›’ Your Cart</h3>
 
-  <button id="close-cart">✕</button>
+  <button id="close-cart" aria-label="Close cart">âœ•</button>
 
 </div>
 
@@ -31,7 +37,7 @@
     <div class="cart-footer">
       <div class="cart-total">
         <span>Total</span>
-        <strong>$<span id="cart-total">0</span></strong>
+        <strong><span id="cart-total">0</span></strong>
       </div>
       <button id="checkout" class="button button-primary">
         Checkout on WhatsApp
@@ -50,7 +56,7 @@
     <div class="container header-inner">
       <a href="index.html" class="brand">Neiga <span class="eyebrow">Enterprise</span></a>
       <div class="cart-icon" id="cart-icon">
-  🛒 <span id="cart-count">0</span>
+  ðŸ›’ <span id="cart-count">0</span>
 </div>
       <div class="nav-toggle" aria-label="Open menu" role="button" tabindex="0" aria-expanded="false">
         <span></span>
@@ -68,21 +74,25 @@
   </header>
 
   <main>
-    <section class="section page-hero reveal">
-      <div class="container">
-        <span class="eyebrow">Explore the collection</span>
-        <h1>Premium products crafted for elegant living.</h1>
-        <p>Choose from; Home essentials, Smart devices, Interior furnishings, Apparel and more. Payment on delivery available for your convenience. Trusted by hundreds of happy customer.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#product-gallery">Shop the collection</a>
-          <a class="button button-secondary" href="contact.html">contact us for interior decor</a>
+    <section class="section page-hero reveal products-hero" aria-label="Browse the Neiga product collection">
+      <div class="container products-hero-inner">
+        <div class="products-hero-content">
+          <span class="eyebrow products-eyebrow">Explore the collection</span>
+          <h1 class="products-heading">Premium products crafted for elegant living.</h1>
+          <p class="products-lead">Choose from; Home essentials, Smart devices, Interior furnishings, Apparel and more. Payment on delivery available for your convenience. Trusted by hundreds of happy customer.</p>
+          <div class="hero-actions products-actions">
+            <a class="button button-primary products-cta" href="#product-gallery">Shop the collection</a>
+            <a class="button button-secondary products-consultation" href="contact.html">Book a consultation</a>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section product-gallery" id="product-gallery">
-     <div class="filtsearch"> 
-      <div class="filters reveal">
+     <div class="products-toolbar" aria-label="Refine the collection">
+      <div class="products-filters reveal">
+        <span class="toolbar-label">Shop by category</span>
+        <div class="products-pills" role="group" aria-label="Product categories">
   <button class="active" data-filter="all">All</button>
 
   <button data-filter="Home Essentials">
@@ -124,16 +134,32 @@
   <button data-filter="Accessories">
     Accessories
   </button>
-</div>
-<input type="text" id="search" class="search  reveal" placeholder="Search products...">
-</div>
+        </div>
+      </div>
+      <div class="products-search-wrap reveal">
+        <input type="search" id="search" aria-label="Search products" class="products-search" placeholder="Search products...">
+      </div>
+      <div class="products-sort-wrap">
+        <label for="sort">Sort by</label>
+        <select id="sort" class="products-sort" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+      </div>
+    </div>
 <span class="badge">Popular</span>
     <div class="container grid-3" id="products-container">
   <div id="live-toast" class="live-toast"></div>
 </div>
-<section class="recent">
-  <h3>Recently Viewed</h3>
-  <div id="recent-container"></div>
+<section class="recent" aria-label="Recently viewed products">
+  <div class="recent-header">
+    <span class="recent-eyebrow">Recently viewed</span>
+    <h2 class="recent-heading">Recently Viewed</h2>
+    <span class="recent-accent" aria-hidden="true"></span>
+  </div>
+  <div id="recent-container" class="recent-grid" aria-live="polite"></div>
 </section>
     </section>
   </main>
@@ -144,11 +170,13 @@
     <button
       id="close-checkout"
       class="close-checkout"
+      aria-label="Close checkout"
     >
-      ✕
+      âœ•
     </button>
 
     <h3>Delivery Details</h3>
+    <p class="checkout-subtitle">Enter your delivery information below to complete your order.</p>
 
     <form id="checkout-form">
 
@@ -234,6 +262,11 @@
   placeholder="Pickup point or nearest motor park"
 ></textarea>
 
+    <div class="order-total">
+      <span>Order Total</span>
+      <strong id="checkout-total">₦0</strong>
+    </div>
+
       <button
         type="submit"
         class="button button-primary"
@@ -251,7 +284,7 @@
   <div class="email-popup-card">
 
     <button id="close-email-popup">
-      ✕
+      âœ•
     </button>
 
     <h3>
