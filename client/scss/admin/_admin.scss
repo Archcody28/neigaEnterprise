@@ -1480,3 +1480,60 @@ margin-bottom: 0;
     font-size: $text-base;
   }
 }
+
+// Admin login submission feedback
+.admin-login-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.admin-login-button.is-loading,
+.admin-login-button.is-loading:disabled {
+  background: $color-primary-dark;
+  color: $color-white;
+  opacity: 0.92;
+  cursor: wait;
+}
+
+.admin-login-spinner {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  border: 2px solid rgba(255, 255, 255, 0.38);
+  border-top-color: $color-white;
+  border-radius: 50%;
+  animation: admin-login-spin 0.7s linear infinite;
+}
+
+.admin-login-spinner[hidden] {
+  display: none;
+}
+
+@keyframes admin-login-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.admin-login-status {
+  min-height: 1.25em;
+  margin: -8px 0 0;
+  color: $muted;
+  font-size: $text-sm;
+  line-height: 1.45;
+  text-align: center;
+
+  &.is-error {
+    color: #A33B32;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-login-spinner {
+    animation-duration: 1.5s;
+  }
+}
+
